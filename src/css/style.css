@@ -1,0 +1,171 @@
+/* 1. الخطوط والأساسيات */
+@font-face {
+    font-family: 'JF Flat Regular';
+    src: url(../fonts/ArbFONTS-JF-Flat-regular.ttf) format('truetype');
+    font-weight: bolder;
+    font-style: normal;
+    font-display: block;
+}
+
+body {
+    font-family: 'JF Flat Regular', sans-serif;
+}
+
+/* 2. حاوية النافبار الرئيسية */
+.navbar.custom-navbar {
+    background-color: #1A2B50 !important;
+    border-bottom: 3px solid #8B6343;
+    padding: 10px 5%;
+    min-height: 80px;
+    height: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    visibility: visible; /* إظهاره فوراً */
+}
+
+/* 3. اللوجو والاسم */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.logo-img:hover { transform: scale(1.08); }
+
+.store-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #8B6343;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    display: inline-block;
+    min-width: 150px;
+}
+
+/* 4. الروابط */
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin: 0 15px;
+    transition: 0.3s;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #8B6343 !important;
+}
+
+/* 5. نموذج البحث والمدخلات */
+.search-form {
+    display: flex;
+    gap: 5px;
+}
+
+.search-input {
+    padding-right: 35px !important; 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    height: 34px;
+    font-size: 0.9rem;
+    border-radius: 8px !important;
+    border: 1px solid #ced4da;
+    width: 100% !important; /* افتراضي للجوال */
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #1A2B50;
+    box-shadow: 0 0 0 0.2rem rgba(26, 43, 80, 0.1);
+}
+
+/* 6. الأزرار (البحث والفئات) */
+.search-btn, .dropdown-toggle {
+    background-color: #8B6343;
+    color: white;
+    border: none;
+    padding: 4px 12px !important;
+    font-size: 0.9rem;
+    height: 34px;
+    border-radius: 8px !important;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-secondary.dropdown-toggle {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #8B6343;
+}
+
+.search-btn:hover, .btn-secondary.dropdown-toggle:hover {
+    background-color: #a67b58 !important;
+    color: white !important;
+}
+
+/* 7. زر السلة */
+.cart-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 34px;
+    background: transparent !important;
+    color: white;
+    transition: transform 0.2s ease;
+}
+
+.cart-btn:hover {
+    transform: scale(1.1);
+    color: #f1c40f;
+}
+
+/* 8. تحسينات الشاشات الكبيرة */
+@media (min-width: 992px) {
+    .logo-img { height: 60px; }
+    .search-input { width: 170px !important; }
+    .search-form .position-relative { width: auto !important; }
+}
+
+/* 9. تحسينات الجوال */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background-color: #1A2B50;
+        padding: 20px;
+        border-radius: 0 0 15px 15px;
+        margin-top: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 10px 0;
+        border-bottom: 1px solid rgba(139, 99, 67, 0.1);
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch !important;
+        width: 100%;
+        margin-top: 20px;
+        gap: 15px !important;
+    }
+
+    .search-btn, .dropdown, .dropdown-toggle {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .logo-img { height: 40px; }
+}
+
+/* منع الارتعاش */
+.collapsing { transition: none !important; }
